@@ -6,7 +6,7 @@ Aplicação desktop acadêmica desenvolvida em **Python** para organizar cliente
 - Cadastro e consulta de clientes e barbeiros.
 - Cadastro e consulta de serviços.
 - Agendamento com validação de data futura.
-- Prevenção de conflito de horário para o mesmo barbeiro.
+- Prevenção de sobreposição de horários para o mesmo barbeiro, considerando a duração do serviço.
 - Acompanhamento de status: Agendado, Concluído e Cancelado.
 - Persistência de dados com SQLite.
 - Interface gráfica construída com Tkinter.
@@ -30,6 +30,8 @@ sistema-barbearia-poo/
 ├── docs/
 │   ├── Relatorio_Projeto_BarberPoo.pdf
 │   └── RELATORIO_PROJETO.md
+├── tests/
+│   └── test_database.py
 └── requirements.txt
 ```
 
@@ -40,6 +42,15 @@ Os dois arquivos de código-fonte originais foram mantidos para preservar o hist
 2. Entre na pasta `sistema-barbearia-poo`.
 3. Execute `python src/main.py`.
 4. O arquivo `barbearia.db` será criado automaticamente.
+
+## Testes automatizados
+Execute os testes a partir da pasta `sistema-barbearia-poo`:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Os testes usam um banco SQLite temporário e não alteram os dados reais da aplicação.
 
 ## Diagrama de classes
 Veja [docs/diagrama_de_classes.svg](docs/diagrama_de_classes.svg).

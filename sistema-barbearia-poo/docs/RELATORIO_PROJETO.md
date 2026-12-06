@@ -15,7 +15,7 @@ Desenvolver uma aplicação de gerenciamento de atendimentos aplicando Programa�
 - Cadastro e listagem de barbeiros e especialidades.
 - Cadastro e consulta de serviços, preços e duração.
 - Criação de agendamentos associados a cliente, barbeiro e serviço.
-- Verificação de conflito de horário do mesmo barbeiro.
+- Verificação de sobreposição de horários do mesmo barbeiro, considerando a duração de cada serviço.
 - Alteração de status para Agendado, Concluído ou Cancelado.
 - Armazenamento persistente em banco SQLite.
 
@@ -39,7 +39,7 @@ O arquivo barbearia.db é criado automaticamente na primeira execução. As tabe
 As chaves estrangeiras mantêm a integridade dos relacionamentos.
 
 ### 8. Diagrama de classes
-Consultar docs/diagrama_de_classes.svg. O diagrama representa Pessoa, Cliente, Barbeiro, Servico e Agendamento, incluindo herança e associações.
+Consultar [o diagrama de classes](../../docs/diagrama_de_classes.svg). O diagrama representa Pessoa, Cliente, Barbeiro, Servico e Agendamento, incluindo herança e associações.
 
 ### 9. Repositório
 https://github.com/DEADxazo/Sistema-de-genrenciamento-de-atendimento-para-barbearia
@@ -63,4 +63,4 @@ Inserir capturas de tela reais da aplicação em execução: tela inicial, cadas
 4. O banco barbearia.db será criado automaticamente.
 
 ### 13. Considerações finais
-A versão aprimora o sistema inicial de terminal com interface gráfica e persistência SQLite, preservando os conceitos centrais de POO. Antes da apresentação, o grupo deve executar os testes, registrar evidências reais e completar a distribuição das tarefas.
+A versão aprimora o sistema inicial de terminal com interface gráfica e persistência SQLite, preservando os conceitos centrais de POO. A pasta `tests/` contém testes automatizados da camada de persistência. Antes da apresentação, o grupo deve executar `python -m unittest discover -s tests -v`, registrar evidências reais da interface e completar a distribuição das tarefas.
