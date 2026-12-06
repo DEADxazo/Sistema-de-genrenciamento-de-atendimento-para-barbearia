@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Banco local da aplicação e arquivos SQLite
+*.db
+*.sqlite
+*.sqlite3
+
+# Configurações e arquivos temporários
+.DS_Store
+Thumbs.db
+*.log
