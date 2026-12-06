@@ -1,0 +1,1 @@
+# Projeto usa bibliotecas padrão do Python; Tkinter e SQLite devem estar disponíveis.
