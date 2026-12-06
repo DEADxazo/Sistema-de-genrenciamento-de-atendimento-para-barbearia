@@ -1,9 +1,14 @@
 import sqlite3
+import sys
 from contextlib import contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parent.parent / "barbearia.db"
+if getattr(sys, "frozen", False):
+    # No executável, mantém o banco ao lado do .exe para preservar os dados.
+    DB_PATH = Path(sys.executable).resolve().parent / "barbearia.db"
+else:
+    DB_PATH = Path(__file__).resolve().parent.parent / "barbearia.db"
 
 
 class BancoDados:
