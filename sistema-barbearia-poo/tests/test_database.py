@@ -41,7 +41,7 @@ class TestAgendamentos(unittest.TestCase):
 
     def test_impede_sobreposicao_parcial(self):
         self.agendar("2030-05-10 09:00")
-        with self.assertRaisesRegex(ValueError, "sobreposição"):
+        with self.assertRaisesRegex(ValueError, "intervalo"):
             self.agendar("2030-05-10 09:45", "Servico 30 min")
 
     def test_impede_novo_agendamento_que_comeca_antes_e_sobrepoe(self):
