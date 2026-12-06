@@ -45,8 +45,14 @@ Consultar docs/diagrama_de_classes.svg. O diagrama representa Pessoa, Cliente, B
 https://github.com/DEADxazo/Sistema-de-genrenciamento-de-atendimento-para-barbearia
 
 ### 10. Distribuição das tarefas
-Preencher com os nomes dos integrantes e as atividades que cada pessoa realmente executou. Confirmar os nomes e responsabilidades com o grupo antes da entrega.
 
+A divisão abaixo é uma proposta de organização do trabalho do grupo e deve ser confirmada pelos integrantes conforme as atividades efetivamente realizadas.
+
+- **Samuel Machado:** coordenação e integração do projeto, organização dos módulos e revisão geral.
+- **Italo Santana:** desenvolvimento e revisão das funcionalidades de cadastro e gerenciamento de clientes, barbeiros e serviços.
+- **Emanuel de Jesus:** apoio na implementação e validação dos agendamentos, banco de dados, documentação e preparação da apresentação.
+
+Todos os integrantes devem participar da validação final do sistema e da apresentação, conhecendo as principais decisões e funcionalidades do projeto.
 ### 11. Evidências
 Inserir capturas de tela reais da aplicação em execução: tela inicial, cadastro de cliente e barbeiro, serviços, criação de agendamento, alteração de status e persistência após fechar e reabrir o sistema. Não utilizar imagens ilustrativas como se fossem testes reais.
 
