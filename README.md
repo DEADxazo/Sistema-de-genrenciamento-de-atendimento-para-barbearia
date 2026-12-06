@@ -1,8 +1,9 @@
 
 <p align="center">
-  <img src="assets/banner-barberpoo.png" width="100%">
+  <img src="./banner-barberpoo.png" width="100%" alt="Banner BarberPoo">
 </p>
-# BarberPoo
+
+# 💈 BarberPoo
 ### Sistema de Gerenciamento de Atendimento para Barbearia
 
 Aplicação desktop desenvolvida em **Python** para organizar a rotina de uma barbearia, centralizando o gerenciamento de clientes, barbeiros, serviços e agendamentos em uma interface gráfica simples e objetiva.
