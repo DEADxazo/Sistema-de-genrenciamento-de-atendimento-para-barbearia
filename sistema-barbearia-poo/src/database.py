@@ -1,0 +1,82 @@
+import sqlite3
+from pathlib import Path
+
+DB_PATH = Path(__file__).resolve().parent.parent / "barbearia.db"
+
+class BancoDados:
+    """Camada de persistência SQLite."""
+    def __init__(self, caminho=DB_PATH):
+        self.caminho = str(caminho)
+        self.criar_tabelas()
+        self.inserir_servicos_iniciais()
+
+    def conectar(self):
+        con = sqlite3.connect(self.caminho)
+        con.row_factory = sqlite3.Row
+        con.execute("PRAGMA foreign_keys = ON")
+        return con
+
+    def criar_tabelas(self):
+        with self.conectar() as con:
+            con.executescript("""
+            CREATE TABLE IF NOT EXISTS clientes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                nome TEXT NOT NULL, telefone TEXT NOT NULL,
+                fidelidade INTEGER NOT NULL DEFAULT 0
+            );
+            CREATE TABLE IF NOT EXISTS barbeiros (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                nome TEXT NOT NULL, telefone TEXT NOT NULL,
+                especialidade TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS servicos (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                descricao TEXT NOT NULL UNIQUE,
+                preco REAL NOT NULL CHECK(preco >= 0),
+                duracao_min INTEGER NOT NULL CHECK(duracao_min > 0)
+            );
+            CREATE TABLE IF NOT EXISTS agendamentos (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+                barbeiro_id INTEGER NOT NULL REFERENCES barbeiros(id),
+                servico_id INTEGER NOT NULL REFERENCES servicos(id),
+                data_hora TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'Agendado'
+            );
+            """)
+
+    def inserir_servicos_iniciais(self):
+        dados = [("Corte de Cabelo",45.0,30),("Barba",35.0,25),("Corte + Barba",70.0,50)]
+        with self.conectar() as con:
+            con.executemany("INSERT OR IGNORE INTO servicos(descricao,preco,duracao_min) VALUES(?,?,?)", dados)
+
+    def listar(self, tabela):
+        if tabela not in {"clientes","barbeiros","servicos"}: raise ValueError("Tabela inválida")
+        ordem = "nome" if tabela != "servicos" else "descricao"
+        with self.conectar() as con: return con.execute(f"SELECT * FROM {tabela} ORDER BY {ordem}").fetchall()
+
+    def cadastrar_cliente(self,nome,telefone,vip):
+        with self.conectar() as con: con.execute("INSERT INTO clientes(nome,telefone,fidelidade) VALUES(?,?,?)",(nome,telefone,int(vip)))
+
+    def cadastrar_barbeiro(self,nome,telefone,especialidade):
+        with self.conectar() as con: con.execute("INSERT INTO barbeiros(nome,telefone,especialidade) VALUES(?,?,?)",(nome,telefone,especialidade))
+
+    def cadastrar_servico(self,descricao,preco,duracao):
+        with self.conectar() as con: con.execute("INSERT INTO servicos(descricao,preco,duracao_min) VALUES(?,?,?)",(descricao,preco,duracao))
+
+    def criar_agendamento(self,cliente_id,barbeiro_id,servico_id,data_hora):
+        with self.conectar() as con:
+            conflito = con.execute("SELECT 1 FROM agendamentos WHERE barbeiro_id=? AND data_hora=? AND status='Agendado'",(barbeiro_id,data_hora)).fetchone()
+            if conflito: raise ValueError("Este barbeiro já possui atendimento nesse horário.")
+            con.execute("INSERT INTO agendamentos(cliente_id,barbeiro_id,servico_id,data_hora) VALUES(?,?,?,?)",(cliente_id,barbeiro_id,servico_id,data_hora))
+
+    def listar_agendamentos(self):
+        with self.conectar() as con:
+            return con.execute("""SELECT a.id,a.data_hora,a.status,c.nome AS cliente,b.nome AS barbeiro,s.descricao AS servico
+            FROM agendamentos a JOIN clientes c ON c.id=a.cliente_id
+            JOIN barbeiros b ON b.id=a.barbeiro_id JOIN servicos s ON s.id=a.servico_id
+            ORDER BY a.data_hora""").fetchall()
+
+    def atualizar_status(self,agendamento_id,status):
+        if status not in {"Agendado","Concluído","Cancelado"}: raise ValueError("Status inválido")
+        with self.conectar() as con: con.execute("UPDATE agendamentos SET status=? WHERE id=?",(status,agendamento_id))
