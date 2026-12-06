@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -13,11 +14,20 @@ class BancoDados:
         self.criar_tabelas()
         self.inserir_servicos_iniciais()
 
+    @contextmanager
     def conectar(self):
+        """Abre uma conexão SQLite e garante seu fechamento ao final."""
         con = sqlite3.connect(self.caminho)
         con.row_factory = sqlite3.Row
         con.execute("PRAGMA foreign_keys = ON")
-        return con
+        try:
+            yield con
+            con.commit()
+        except Exception:
+            con.rollback()
+            raise
+        finally:
+            con.close()
 
     def criar_tabelas(self):
         with self.conectar() as con:
