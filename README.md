@@ -45,7 +45,7 @@ Os dois arquivos de código-fonte originais foram mantidos para preservar o hist
 Veja [docs/diagrama_de_classes.svg](docs/diagrama_de_classes.svg).
 
 ## Documentação acadêmica
-Consulte [docs/RELATORIO_PROJETO.md](docs/RELATORIO_PROJETO.md). A distribuição de tarefas e as evidências devem ser preenchidas com informações reais do grupo.
+Consulte [o relatório acadêmico](sistema-barbearia-poo/docs/RELATORIO_PROJETO.md). A distribuição de tarefas e as evidências devem ser preenchidas com informações reais do grupo.
 
 ## Repositório
 https://github.com/DEADxazo/Sistema-de-genrenciamento-de-atendimento-para-barbearia
