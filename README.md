@@ -1,4 +1,7 @@
 # BarberPoo
+<p align="center">
+  <img src="assets/banner-barberpoo.png" width="100%">
+</p>
 ### Sistema de Gerenciamento de Atendimento para Barbearia
 
 Aplicação desktop desenvolvida em **Python** para organizar a rotina de uma barbearia, centralizando o gerenciamento de clientes, barbeiros, serviços e agendamentos em uma interface gráfica simples e objetiva.
