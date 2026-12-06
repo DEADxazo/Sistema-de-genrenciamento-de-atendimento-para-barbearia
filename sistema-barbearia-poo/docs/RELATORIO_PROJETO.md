@@ -52,10 +52,6 @@ A divisão abaixo é uma proposta de organização do trabalho do grupo e deve s
 - **Italo Santana:** desenvolvimento e revisão das funcionalidades de cadastro e gerenciamento de clientes, barbeiros e serviços.
 - **Emanuel de Jesus:** apoio na implementação e validação dos agendamentos, banco de dados, documentação e preparação da apresentação.
 
-Todos os integrantes devem participar da validação final do sistema e da apresentação, conhecendo as principais decisões e funcionalidades do projeto.
-### 11. Evidências
-Inserir capturas de tela reais da aplicação em execução: tela inicial, cadastro de cliente e barbeiro, serviços, criação de agendamento, alteração de status e persistência após fechar e reabrir o sistema. Não utilizar imagens ilustrativas como se fossem testes reais.
-
 ### 12. Como executar
 1. Instale Python 3 com suporte ao Tkinter.
 2. Abra o terminal na pasta sistema-barbearia-poo.
