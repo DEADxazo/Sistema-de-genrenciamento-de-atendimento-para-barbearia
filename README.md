@@ -1,37 +1,51 @@
-# Sistema-de-genrenciamento-de-atendimento-para-barbearia
+# BarberPoo — Sistema de Gerenciamento de Atendimento para Barbearia
 
-Projeto desenvolvido como trabalho acadêmico da disciplina de **Programação Orientada a Objetos (POO)**, utilizando a linguagem **Python**.
+Aplicação desktop acadêmica desenvolvida em **Python** para organizar clientes, barbeiros, serviços e agendamentos.
 
-## 📌 Sobre o Projeto
-O sistema automatiza o fluxo de atendimento de uma barbearia, permitindo o gerenciamento de clientes, profissionais (barbeiros), catálogo de serviços e o registro de agendamentos com data e horário marcados.
+## Funcionalidades
+- Cadastro e consulta de clientes e barbeiros.
+- Cadastro e consulta de serviços.
+- Agendamento com validação de data futura.
+- Prevenção de conflito de horário para o mesmo barbeiro.
+- Acompanhamento de status: Agendado, Concluído e Cancelado.
+- Persistência de dados com SQLite.
+- Interface gráfica construída com Tkinter.
 
-## 🛠️ Conceitos de POO Aplicados
-* **Abstração:** Uso de classes abstratas (`ABC`) para padronizar estruturas.
-* **Herança:** Reaproveitamento da classe base `Pessoa` nas subclasses `Cliente` e `Barbeiro`.
-* **Encapsulamento:** Proteção de atributos internos com propriedades (`@property`).
-* **Polimorfismo:** Sobrescrita do método `exibir_dados()` nas classes filhas.
-* **Associação:** Integração entre `Cliente`, `Barbeiro` e `Servico` dentro da classe `Agendamento`.
+## Conceitos de POO
+Abstração, herança, encapsulamento, polimorfismo e associação entre objetos.
 
-## 📐 Diagrama de Classes
+## Tecnologias
+Python 3, Tkinter/ttk, SQLite3 e datetime. Não são necessárias bibliotecas externas.
 
-O diagrama representa as classes `Pessoa`, `Cliente`, `Barbeiro`, `Servico` e `Agendamento`, incluindo herança, atributos, métodos e as associações utilizadas pelo sistema.
-
-![Diagrama de Classes](docs/diagrama_de_classes.svg)
-
-### Principais relacionamentos
-
-- `Cliente` herda de `Pessoa`.
-- `Barbeiro` herda de `Pessoa`.
-- `Agendamento` possui uma referência para um `Cliente`.
-- `Agendamento` possui uma referência para um `Barbeiro`.
-- `Agendamento` possui uma referência para um `Servico`.
-
-## 🚀 Como Executar o Projeto
-
-1. Certifique-se de ter o **Python** instalado em sua máquina.
-2. Clone este repositório ou baixe os arquivos.
-3. Abra o terminal na pasta raiz do projeto e execute o seguinte comando:
-
-```bash
-python src/main.py
+## Estrutura
 ```
+sistema-barbearia-poo/
+├── src/
+│   ├── main.py
+│   ├── models.py
+│   ├── database.py
+│   ├── interface.py
+│   ├── codigo fonte 1.py
+│   └── codigo fonte 2.py
+├── docs/
+│   ├── Relatorio_Projeto_BarberPoo.pdf
+│   └── RELATORIO_PROJETO.md
+└── requirements.txt
+```
+
+Os dois arquivos de código-fonte originais foram mantidos para preservar o histórico do trabalho. A versão modular atualizada é iniciada por `src/main.py`.
+
+## Como executar
+1. Instale Python 3 com Tkinter.
+2. Entre na pasta `sistema-barbearia-poo`.
+3. Execute `python src/main.py`.
+4. O arquivo `barbearia.db` será criado automaticamente.
+
+## Diagrama de classes
+Veja [docs/diagrama_de_classes.svg](docs/diagrama_de_classes.svg).
+
+## Documentação acadêmica
+Consulte [docs/RELATORIO_PROJETO.md](docs/RELATORIO_PROJETO.md). A distribuição de tarefas e as evidências devem ser preenchidas com informações reais do grupo.
+
+## Repositório
+https://github.com/DEADxazo/Sistema-de-genrenciamento-de-atendimento-para-barbearia
