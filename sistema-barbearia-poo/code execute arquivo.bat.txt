@@ -1,0 +1,4 @@
+Get-ChildItem -Recurse -Filter "ABRIR SISTEMA.bat" -File
+
+
+& ".\Sistema-de-genrenciamento-de-atendimento-para-barbearia-main\sistema-barbearia-poo\ABRIR SISTEMA.bat"
